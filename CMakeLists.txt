@@ -15,7 +15,10 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(SFML)
 
-add_executable(sfml_test src/sfml_test.cpp)
+add_executable(sfml_test
+    src/sfml_test.cpp
+    
+)
 target_link_libraries(sfml_test PRIVATE SFML::Graphics)
 
 add_executable(bfs src/bfs.cpp)
@@ -28,4 +31,9 @@ add_executable(dijkstra src/dijkstra.cpp)
 target_link_libraries(dijkstra PRIVATE SFML::Graphics)
 
 add_executable(astar src/astar.cpp)
-target_link_libraries(astar PRIVATE SFML::Graphics) 
+target_link_libraries(astar PRIVATE SFML::Graphics)
+
+add_custom_command(TARGET sfml_test POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+    ${CMAKE_SOURCE_DIR}/assets $<TARGET_FILE_DIR:sfml_test>/assets
+)

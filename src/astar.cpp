@@ -8,7 +8,7 @@
 using namespace std;
 
 int heuristica(int fila, int columna, int destinoFila, int destinoColumna){
-    return abs(fila - destinoFila) + abs(columna + destinoColumna);
+    return abs(fila - destinoFila) + abs(columna - destinoColumna);
 }
 
 vector<pair<int, int>> astar(int origenFila, int origenColumna, int destinoFila, int destinoColumna, int mapa[10][10], int costos[10][10], int distancia[10][10], pair<int, int> padre[10][10]){
